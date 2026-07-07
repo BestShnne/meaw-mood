@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meaw Mood · เอกสารส่งต่อทีม Backend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  doc-page:not(:defined){visibility:hidden;}
+  :root{
+    --ink:#2b2622; --ink-soft:#5c534b; --ink-mute:#8a7f75; --ink-faint:#b7aa0;
+    --paper-dim:#f4efe7; --line:#e4dccf; --accent:#c56b4a; --accent-soft:#f0e0d6;
+    --ok:#5C9A6B; --warn:#c98a2e;
+  }
+  doc-page{
+    font-family:'IBM Plex Sans Thai','Mali',sans-serif; color:var(--ink);
+    font-size:14.5px; line-height:1.72; letter-spacing:.1px;
+  }
+  h1,h2,h3,h4{font-family:'Mali',sans-serif;font-weight:700;line-height:1.3;color:var(--ink);}
+  h1{font-size:30px;margin:0 0 4px;}
+  h2{font-size:21px;margin:34px 0 12px;padding-bottom:7px;border-bottom:2.5px solid var(--ink);}
+  h3{font-size:16.5px;margin:22px 0 7px;color:var(--accent);}
+  h4{font-size:14px;margin:16px 0 5px;}
+  p{margin:0 0 11px;text-wrap:pretty;}
+  ul,ol{margin:0 0 12px;padding-left:22px;}
+  li{margin:0 0 5px;}
+  li::marker{color:var(--ink-mute);}
+  strong{font-weight:600;color:var(--ink);}
+  code{font-family:'IBM Plex Mono',monospace;font-size:.86em;background:var(--paper-dim);
+    padding:1.5px 5px;border-radius:5px;border:1px solid var(--line);color:var(--accent);white-space:nowrap;}
+  .lead{font-size:15.5px;color:var(--ink-soft);margin:0 0 6px;}
+  .doc-meta{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-mute);
+    letter-spacing:.4px;text-transform:uppercase;margin:0 0 26px;}
+
+  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;
+    letter-spacing:.5px;text-transform:uppercase;padding:2px 8px;border-radius:20px;vertical-align:middle;
+    border:1.5px solid currentColor;}
+  .tag.done{color:var(--ok);} .tag.todo{color:var(--accent);} .tag.mock{color:var(--warn);}
+
+  .callout{border:2px solid var(--ink);border-radius:12px;padding:14px 16px 15px;margin:16px 0;
+    background:#fff;box-shadow:3px 3px 0 var(--paper-dim);}
+  .callout.rule{border-color:var(--accent);background:#fdf7f3;box-shadow:3px 3px 0 var(--accent-soft);}
+  .callout.rule h4{color:var(--accent);margin-top:0;}
+  .callout .ct{font-family:'Mali',sans-serif;font-weight:700;font-size:13.5px;margin:0 0 6px;display:flex;align-items:center;gap:7px;}
+  .callout p:last-child,.callout ul:last-child,.callout li:last-child{margin-bottom:0;}
+
+  table.spec{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13px;}
+  table.spec th,table.spec td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;}
+  table.spec th{background:var(--paper-dim);font-family:'Mali',sans-serif;font-weight:700;font-size:12.5px;}
+  table.spec td code{white-space:normal;}
+  table.spec tr{break-inside:avoid;}
+
+  pre{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.6;background:#2b2622;color:#f4efe7;
+    padding:14px 16px;border-radius:10px;overflow-x:auto;margin:10px 0 16px;white-space:pre;}
+  pre .k{color:#e0a878;} pre .s{color:#9ec98a;} pre .c{color:#8a7f75;font-style:italic;}
+
+  .layer-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 8px;}
+  .layer{border:2px solid var(--ink);border-radius:12px;padding:14px 16px;background:#fff;}
+  .layer h4{margin-top:0;font-size:14.5px;}
+  .layer .who{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;}
+  .layer ul{margin-bottom:0;font-size:13px;}
+
+  .foot-note{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-mute);
+    display:flex;justify-content:space-between;letter-spacing:.3px;}
+  .step{display:flex;gap:11px;align-items:flex-start;margin:0 0 10px;}
+  .step .n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;
+    font-family:'Mali',sans-serif;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .step .b{flex:1;}
+  hr.soft{border:0;border-top:1.5px dashed var(--line);margin:22px 0;}
+</style>
+</head>
+<body>
+<doc-page size="a4" margin="0.8in">
+
+  <div slot="footer" class="foot-note">
+    <span>Meaw Mood · Backend Handoff</span>
+    <span>เอกสารชั้นที่ 2 — สร้างจากซอร์สจริง</span>
+  </div>
+
+  <h1>Meaw Mood — เอกสารส่งต่อทีม Backend</h1>
+  <p class="lead">คู่มือสำหรับนักพัฒนา: จะต่อระบบจาก prototype ปัจจุบัน ให้กลายเป็นโปรดักต์ที่หลายคนใช้ได้ แยกข้อมูลรายคน และแชร์ให้ทีมเล่นได้จริง</p>
+  <p class="doc-meta">อัปเดตล่าสุด: 3 ก.ค. 2026 · ที่มา: <code>Mood Cat.html</code> + <code>CLAUDE.md</code></p>
+
+  <div class="callout">
+    <div class="ct">📌 อ่านตรงนี้ก่อน</div>
+    <p style="margin-bottom:0">เอกสารนี้คือ <strong>"ชั้นที่ 2"</strong> — สรุปสถานะโค้ดจริง + สิ่งที่ต้องต่อ ณ เวลาที่สร้าง เอกสารนี้ <strong>ไม่อัปเดตเองอัตโนมัติ</strong> เมื่อ UI ถูกแก้ ให้สั่งสร้างใหม่ (regenerate) จากซอร์สปัจจุบันทุกครั้งก่อนส่งให้ dev รอบใหม่ ส่วน "ชั้นที่ 1" (กฎธุรกิจ/สัญญาที่ไม่ค่อยเปลี่ยน) อยู่ใน <code>CLAUDE.md</code> ซึ่งเป็นแหล่งอ้างอิงหลักเสมอ</p>
+  </div>
+
+  <h2>1 · ภาพรวมสถานะปัจจุบัน</h2>
+  <p>Meaw Mood เป็นแอป <strong>mental health check-in</strong> ธีมกระดาษวาดมือ มีแมวเป็นเพื่อนคู่ใจ ผู้ใช้บันทึกพลังงาน/อารมณ์รายวัน ทำกิจกรรมดูแลใจ และสะสม "เหรียญรอยเท้าแมว" มีหน้า Dashboard สำหรับหัวหน้างานและ HR ดูภาพรวมทีมแบบไม่ระบุตัวตน</p>
+  <ul>
+    <li><strong>สถาปัตยกรรมตอนนี้:</strong> ไฟล์เดียว <code>Mood Cat.html</code> — React + Babel เขียนใน browser (inline JSX) ไม่มี build step ไม่มี server</li>
+    <li><strong>การเก็บข้อมูล:</strong> <code>localStorage</code> ของเบราว์เซอร์ล้วน → ข้อมูลอยู่แค่เครื่อง/เบราว์เซอร์นั้น ไม่ sync ข้ามอุปกรณ์ ไม่มีบัญชีผู้ใช้</li>
+    <li><strong>Dashboard หัวหน้า/HR:</strong> ยังเป็น <span class="tag mock">Mock</span> ข้อมูลจำลองทั้งหมด (สร้างด้วย seeded random) แต่ <em>สูตรคำนวณเป็นของจริง</em> พร้อมนำไปใช้ต่อ</li>
+  </ul>
+
+  <div class="callout">
+    <div class="ct">✅ ทดลองในทีมได้ทันทีโดยยังไม่ต้องมี backend</div>
+    <p style="margin-bottom:0">เพราะ <code>localStorage</code> แยกตามเบราว์เซอร์อยู่แล้ว ถ้าให้เพื่อนร่วมทีมเปิดลิงก์เดียวกันบนเครื่องของตัวเอง ข้อมูลแต่ละคนจะแยกกันไม่ปนกันโดยอัตโนมัติ — เหมาะกับการ dogfood รอบแรก ข้อจำกัด: เปลี่ยนเครื่อง/ล้างเบราว์เซอร์แล้วข้อมูลหาย และ Dashboard ยังไม่ได้ดึงข้อมูลจริงของทีม</p>
+  </div>
+
+  <h2>2 · สองชั้นของเอกสาร</h2>
+  <div class="layer-grid">
+    <div class="layer">
+      <div class="who">ชั้นที่ 1 · เปลี่ยนน้อย</div>
+      <h4>กฎธุรกิจ &amp; สัญญา</h4>
+      <p style="font-size:13px;margin-bottom:8px">อยู่ใน <code>CLAUDE.md</code> — อัปเดตพร้อมงานเสมอ ใช้เป็นแหล่งความจริงหลัก</p>
+      <ul>
+        <li>Data model ต่อวัน</li>
+        <li>กติกาเหรียญ (สูตร additive)</li>
+        <li>กฎความเป็นส่วนตัว (privacy)</li>
+        <li>สูตร metric ของ Dashboard</li>
+      </ul>
+    </div>
+    <div class="layer">
+      <div class="who">ชั้นที่ 2 · เปลี่ยนบ่อย</div>
+      <h4>เอกสารส่งต่อ (ไฟล์นี้)</h4>
+      <p style="font-size:13px;margin-bottom:8px">สรุปสถานะโค้ด + งานที่ต้องต่อ regenerate ใหม่จากซอร์สเมื่อ UI เปลี่ยน</p>
+      <ul>
+        <li>สถานะ prototype ล่าสุด</li>
+        <li>สิ่งที่ยังเป็น mock</li>
+        <li>API contract ที่เสนอ</li>
+        <li>แผนย้ายข้อมูลขึ้น server</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>3 · สิ่งที่ต้องสร้างต่อ</h2>
+  <div class="step"><div class="n">1</div><div class="b"><strong>ระบบล็อกอิน</strong> <span class="tag todo">ต้องทำ</span><br/>แนะนำ <strong>LINE Login (LIFF)</strong> เป็นตัวเลือกแรกสำหรับผู้ใช้ไทย — ไม่ต้องสร้างบัญชี/จำรหัสผ่าน แรงเสียดทานต่ำสุด ทางเลือกรอง: Email magic link. ผลลัพธ์ที่ต้องได้คือ <strong>user id ที่คงที่ต่อคน</strong> เพื่อใช้เป็น key ผูกข้อมูล</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><strong>ฐานข้อมูล + API</strong> <span class="tag todo">ต้องทำ</span><br/>เก็บบันทึกรายวัน + ยอดเหรียญ แบบ 1 ชุดข้อมูลต่อ 1 user แทน localStorage ตัวเลือกเริ่มเร็ว: Supabase หรือ Firebase (Auth + DB ในตัว)</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><strong>ต่อ Dashboard เข้าข้อมูลจริง</strong> <span class="tag todo">ต้องทำ</span><br/>เปลี่ยนจาก mock generator เป็น aggregation จากข้อมูลจริงแบบไม่ระบุตัวตน โดยคงสูตรและ min-member gating เดิม (ดูหัวข้อ 6)</div></div>
+
+  <h2>4 · โครงสร้างข้อมูลปัจจุบัน (จากโค้ดจริง)</h2>
+  <p>ทุกอย่างอยู่ใน <code>localStorage</code> 3 key. การย้ายขึ้น backend = ทำให้ 3 ก้อนนี้ผูกกับ user id</p>
+  <table class="spec">
+    <thead><tr><th>localStorage key</th><th>เก็บอะไร</th><th>รูปแบบ</th></tr></thead>
+    <tbody>
+      <tr><td><code>meaw_days_v2</code></td><td>บันทึกรายวัน (หัวใจของแอป)</td><td>object: <code>{ "YYYY-MM-DD": {…} }</code></td></tr>
+      <tr><td><code>meaw_selftalk_v1</code></td><td>ประวัติคำพูดให้กำลังใจตัวเอง (ทำให้ต้นหญ้าแมวโต)</td><td>array: <code>[{ t:ms, words:[…] }]</code></td></tr>
+      <tr><td><code>meaw_valrot</code></td><td>ตัวหมุน index ของชุดคำ (UI เล็กน้อย)</td><td>object: <code>{ moodName: index }</code></td></tr>
+    </tbody>
+  </table>
+
+  <h4>ฟิลด์ในบันทึกรายวัน (<code>meaw_days_v2[date]</code>)</h4>
+  <table class="spec">
+    <thead><tr><th>ฟิลด์</th><th>ชนิด</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td><code>date</code></td><td>string</td><td>คีย์วันที่ <code>YYYY-MM-DD</code> (local time)</td></tr>
+      <tr><td><code>energy</code></td><td>number 1–10</td><td>ระดับพลังงาน</td></tr>
+      <tr><td><code>mood</code></td><td>string</td><td>ชื่ออารมณ์ (เช่น สงบ, เศร้า, กังวล)</td></tr>
+      <tr><td><code>reasons</code></td><td>string[]</td><td>เหตุผล/ปัจจัย (multi-select)</td></tr>
+      <tr><td><code>activityKey</code></td><td>string｜null</td><td>รหัสกิจกรรมที่เลือกทำ</td></tr>
+      <tr><td><code>activityTitle</code></td><td>string｜null</td><td>ชื่อกิจกรรม (denormalized)</td></tr>
+      <tr><td><code>activityCompleted</code></td><td>boolean</td><td>ทำกิจกรรมจบหรือไม่ (มีผลต่อเหรียญ)</td></tr>
+      <tr><td><code>postFeel</code></td><td>0｜1｜2｜null</td><td>ความรู้สึกหลังทำ: 0 ดีขึ้น / 1 เหมือนเดิม / 2 แย่ลง</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--ink-soft)">ฟังก์ชันที่เกี่ยวข้องในโค้ด: <code>loadDays()</code> · <code>saveDays()</code> · <code>upsertDay(key, patch)</code> — patch จะ merge ทับของเดิมเสมอ (การบันทึกซ้ำวันเดิมปลอดภัย)</p>
+
+  <h2>5 · ระบบเหรียญ (Paw Coins)</h2>
+  <div class="callout rule">
+    <h4>กฎเหล็ก (จาก CLAUDE.md — ห้ามละเมิด)</h4>
+    <ul style="margin-bottom:0">
+      <li>เหรียญคือ "ของขอบคุณที่ดูแลตัวเอง" ไม่ใช่คะแนนที่ต้องไล่ล่า — อย่าออกแบบให้คนกดผ่านๆ เพื่อฟาร์มเหรียญ</li>
+      <li>streak ต้อง "ใจดี" — ห้ามลงโทษ/ทำให้รู้สึกผิดตอนขาดวัน (มี grace day 1 วัน) โบนัสเป็นของแถม</li>
+      <li>ห้ามเอาฟีเจอร์บำบัดที่จำเป็นไปขังหลังเหรียญ ร้านค้าเป็นของตกแต่งล้วนๆ</li>
+      <li><strong>กระเป๋าเหรียญเป็นข้อมูลส่วนตัวรายคน — ห้ามไหลเข้าไปปนกับ metric ไม่ระบุตัวตนของ Dashboard เด็ดขาด</strong></li>
+    </ul>
+  </div>
+  <p>เหรียญ <strong>ไม่ได้เก็บเป็นตัวเลขสะสม</strong> แต่ <strong>คำนวณสดจากประวัติ (<code>meaw_days_v2</code>) เสมอ</strong> — deterministic, idempotent (1 รางวัล/วัน), บันทึกซ้ำไม่เพี้ยน ฟังก์ชันหลัก: <code>computeCoinLedger(days)</code> → <code>{ ledger, total }</code></p>
+  <h4>สูตร (แบบบวกกัน / additive) — เพดาน 4 เหรียญ/วัน</h4>
+  <table class="spec">
+    <thead><tr><th>เงื่อนไข</th><th>เหรียญ</th><th>หมายเหตุ</th></tr></thead>
+    <tbody>
+      <tr><td>บันทึกครบ (ฐาน)</td><td>+1</td><td>ทุกครั้งที่เช็คอิน</td></tr>
+      <tr><td>ทำกิจกรรมดูแลใจ</td><td>+1</td><td><code>activityCompleted === true</code></td></tr>
+      <tr><td>เล่นต่อเนื่อง (streak)</td><td>+1</td><td>ห่างจากครั้งก่อน 1–2 วัน (grace 1 วัน)</td></tr>
+      <tr><td>ต่อเนื่องครบ 7 วัน</td><td>+2</td><td>แทนโบนัส streak ปกติ (ไม่บวกซ้อน)</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--ink-soft)"><strong>สำคัญสำหรับ backend:</strong> ถ้าย้าย logic ไป server ให้ยึดสูตรนี้ให้ตรงเป๊ะ และคงคุณสมบัติ "คำนวณจาก history" ไว้ (อย่าเก็บเป็น counter ที่ increment เพราะจะ sync ยากและแก้ย้อนหลังไม่ได้) วิธีที่ปลอดภัยที่สุด: เก็บแค่ <code>days</code> แล้วคำนวณเหรียญตอนอ่าน ทั้ง client และ server ใช้สูตรชุดเดียวกัน</p>
+
+  <h2>6 · Dashboard หัวหน้างาน &amp; HR</h2>
+  <p><span class="tag mock">Mock ตอนนี้</span> ข้อมูลทั้งหมดสร้างจาก seeded random (<code>buildSupTeam</code>, <code>buildHrOrg</code>) แต่ <strong>สูตรคำนวณเป็นของจริง</strong> — dev นำ <code>supMetrics</code> / <code>hrMetrics</code> ไปใช้กับข้อมูลจริงได้เลย</p>
+  <h4>สูตร metric (เหมือนกันทั้ง Supervisor และ HR)</h4>
+  <ul>
+    <li><strong>Energy score:</strong> พลังงานเฉลี่ย (1–10) ÷ 10 × 100</li>
+    <li><strong>Emotional well-being:</strong> แปลงอารมณ์เป็นคะแนน (บวก=1, ไม่แน่ใจ=0.5, ลบ=0) เฉลี่ย × 100</li>
+    <li><strong>Fatigue risk:</strong> 100 − energy score → แปลงต่อเป็น Burnout signal (น้อย 0–33 / กลาง 34–66 / มาก 67–100)</li>
+    <li><strong>Participation:</strong> จำนวนคนที่เข้าใช้จริง ÷ จำนวนสมาชิกทั้งหมด × 100</li>
+  </ul>
+  <div class="callout rule">
+    <h4>Privacy gating — บังคับใช้ฝั่ง server</h4>
+    <p style="margin-bottom:0">Dashboard จะสรุปผลได้ก็ต่อเมื่อมีข้อมูล<strong>ไม่ระบุตัวตน</strong>มากพอ: หัวหน้างาน (ต่อทีม) ≥ <strong>6 คน</strong>, HR (ทั้งองค์กร) ≥ <strong>10 คน</strong> ถ้าไม่ถึงต้องล็อก ไม่แสดงตัวเลข API ต้องคืนข้อมูลรวม (aggregate) เท่านั้น — <strong>ห้ามส่ง record รายบุคคลที่ระบุตัวตนได้ออกมาที่ฝั่ง Dashboard เด็ดขาด</strong> และเหรียญของแต่ละคนต้องไม่หลุดเข้ามาในนี้</p>
+  </div>
+  <p style="font-size:13px;color:var(--ink-soft)">UI มี drill-down: ในหน้า HR คลิกชื่อแผนกใน Department Heatmap แล้วเข้าไปดู Dashboard ของทีมนั้นได้ (ใช้ข้อมูลของแผนกนั้น) — ตอน backend จริงคือ query aggregate ตาม department id</p>
+
+  <h2>7 · API contract ที่เสนอ (ปรับได้)</h2>
+  <p>ระดับขั้นต่ำที่ทำให้ prototype ทำงานข้ามอุปกรณ์ได้ แนวคิด: client ยังเก็บ shape เดิม แค่ sync ขึ้น/ลงตาม user</p>
+  <pre><span class="c"># ทั้งหมดต้องแนบ auth token (LINE) → resolve เป็น user id ฝั่ง server</span>
+
+<span class="k">GET</span>  /api/me            <span class="c">→ โปรไฟล์ผู้ใช้ + department (ถ้ามี)</span>
+<span class="k">GET</span>  /api/days          <span class="c">→ { "YYYY-MM-DD": {…} }  (ของ user คนนี้เท่านั้น)</span>
+<span class="k">PUT</span>  /api/days/:date    <span class="c">→ upsert 1 วัน (merge patch) แล้วคืนวันที่อัปเดต</span>
+<span class="k">GET</span>  /api/coins         <span class="c">→ { total, ledger }  (คำนวณจาก days ฝั่ง server)</span>
+
+<span class="c"># Dashboard — คืน "ค่ารวม" เท่านั้น ผ่าน gating ขั้นต่ำ</span>
+<span class="k">GET</span>  /api/team/:id/summary   <span class="c">→ metric รวมของทีม (≥6 คน ไม่งั้น 423 Locked)</span>
+<span class="k">GET</span>  /api/org/summary        <span class="c">→ metric รวมทั้งองค์กร + รายแผนก (≥10 คน)</span></pre>
+
+  <h2>8 · แผนย้ายข้อมูลจาก localStorage</h2>
+  <ol>
+    <li>ทำ auth ให้ได้ user id คงที่ก่อน</li>
+    <li>ทำ <code>GET/PUT /api/days</code> ให้ client เรียกแทน (หรือควบคู่) <code>loadDays/saveDays</code> — เก็บ shape เดิมทุกฟิลด์</li>
+    <li>ตอน login ครั้งแรกในเครื่องที่มีข้อมูลเก่า: เสนอ merge <code>localStorage</code> เดิมขึ้น server ครั้งเดียว แล้วใช้ server เป็นหลัก</li>
+    <li>คงเหรียญเป็นการคำนวณจาก days (อย่าย้ายเป็น counter)</li>
+    <li>ต่อ Dashboard เข้ากับ aggregate API พร้อม gating</li>
+  </ol>
+
+  <h2>9 · คำถามที่ทีมควรตัดสินใจ</h2>
+  <ul>
+    <li>ล็อกอินด้วย LINE อย่างเดียว หรือรองรับ email ด้วย?</li>
+    <li>ใครกำหนดว่าใครอยู่แผนก/ทีมไหน (สำหรับ Dashboard) — HR ตั้งค่า หรือผู้ใช้เลือกเอง?</li>
+    <li>เก็บข้อมูลบน cloud ไหน / อยู่ในไทยไหม (ประเด็น PDPA เพราะเป็นข้อมูลสุขภาพจิต)</li>
+    <li>นโยบายเก็บ/ลบข้อมูล + สิทธิผู้ใช้ในการขอลบ (PDPA)</li>
+    <li>ต้องมี consent ก่อนให้ข้อมูลถูกนับรวมใน Dashboard หรือไม่</li>
+  </ul>
+
+  <hr class="soft"/>
+  <p style="font-size:12px;color:var(--ink-mute)">หมายเหตุ: เอกสารนี้สรุปจากไฟล์ prototype ณ วันที่ระบุด้านบน เมื่อ UI/flow เปลี่ยน ให้ regenerate ใหม่เพื่อความถูกต้อง กฎธุรกิจฉบับเป็นทางการอยู่ใน <code>CLAUDE.md</code></p>
+
+</doc-page>
+<script src="doc-page.js"></script>
+</body>
+</html>
